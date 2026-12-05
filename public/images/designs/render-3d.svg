@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" role="img" aria-label="3D render illustration">
+
+  
+  <defs>
+    <linearGradient id="bg-rr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2efe8"/>
+      <stop offset="100%" stop-color="#e3ded3"/>
+    </linearGradient>
+    <pattern id="grid-rr" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#1c1c1c" stroke-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="850" fill="#e6e2d8"/>
+  <rect width="1200" height="850" fill="url(#grid-rr)"/>
+  <g stroke="#1c1c1c" stroke-width="4" fill="none">
+    <path d="M240 640 L240 300 L640 160 L1040 300 L1040 640"/>
+    <path d="M240 300 L640 160 L1040 300"/>
+    <line x1="640" y1="160" x2="640" y2="640"/>
+    <rect x="300" y="360" width="260" height="180" fill="#a88a55" fill-opacity="0.3"/>
+    <rect x="720" y="360" width="260" height="180" fill="#a88a55" fill-opacity="0.3"/>
+    <rect x="540" y="560" width="200" height="80" fill="#d8cbb8"/>
+  </g>
+  <g stroke="#1c1c1c" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="9 9">
+    <line x1="120" y1="700" x2="1160" y2="700"/>
+    <line x1="180" y1="750" x2="1100" y2="750"/>
+  </g>
+  <text x="600" y="90" text-anchor="middle" font-family="Helvetica, Arial" font-size="22" fill="#1c1c1c" fill-opacity="0.6">3D VISUALIZATION</text>
+
+</svg>

@@ -1,0 +1,255 @@
+/* ==========================================================================
+   Swastik Architects — authentication pages (login · register · reset)
+   Split screen: brand panel (left) + form panel (right)
+   ========================================================================== */
+
+.auth-layout {
+  min-height: calc(100vh - var(--navbar-h));
+  /* the website's navbar is fixed at the top of every public page */
+  margin-top: var(--navbar-h);
+  display: grid;
+  grid-template-columns: minmax(320px, 44%) 1fr;
+  background: var(--white);
+}
+
+/* ------------------------------------------------------------- brand ----- */
+.auth-brand {
+  position: relative;
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(2rem, 4vw, 3.5rem);
+  overflow: hidden;
+}
+
+.auth-brand::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--primary) url('/images/auth-side.svg') center / cover no-repeat;
+}
+
+.auth-brand::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 18, 18, 0.82) 0%, rgba(18, 18, 18, 0.9) 100%);
+}
+
+.auth-brand > * { position: relative; z-index: 1; }
+
+.auth-brand .brand {
+  font-size: 1.15rem;
+  color: var(--white);
+}
+
+.auth-brand-copy h1 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.auth-brand-copy .tagline {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
+  color: var(--accent);
+  margin-bottom: 1.6rem;
+}
+
+.auth-brand-copy p {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: var(--fs-sm);
+  max-width: 380px;
+}
+
+.auth-brand-footer {
+  font-size: var(--fs-xs);
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.05em;
+}
+
+/* --------------------------------------------------------------- form ---- */
+.auth-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 5vw, 4rem) clamp(1.2rem, 5vw, 4rem);
+  background: var(--background);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+}
+
+.auth-card.wide { max-width: 560px; }
+
+.auth-card .eyebrow { margin-bottom: 0.5rem; }
+
+.auth-card h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-bottom: 0.4rem;
+}
+
+.auth-card .auth-sub {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  margin-bottom: 1.8rem;
+}
+
+.auth-form .form-group { margin-bottom: 1rem; }
+
+.input-icon { position: relative; }
+
+.input-icon i {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.input-icon .form-control { padding-left: 2.5rem; }
+
+.input-icon .toggle-password {
+  position: absolute;
+  right: 0.55rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.input-icon .toggle-password:hover { color: var(--accent); }
+
+.auth-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: var(--fs-sm);
+  margin: 0.4rem 0 1.4rem;
+  flex-wrap: wrap;
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  margin: 0;
+}
+
+.checkbox input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+.auth-links { display: grid; gap: 0.35rem; }
+
+.auth-links a {
+  font-size: var(--fs-sm);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.auth-links a:hover { color: var(--accent-dark); text-decoration: underline; }
+
+.auth-alt {
+  margin-top: 1.6rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  text-align: center;
+}
+
+.auth-alt a { color: var(--primary); font-weight: 600; }
+.auth-alt a:hover { color: var(--accent); }
+
+/* ---------------------------------------------------- role indicator ----- */
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1.3rem;
+}
+
+.segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1rem;
+  background: var(--white);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all var(--transition);
+  min-height: 44px;
+}
+
+.segment:hover { border-color: var(--primary); color: var(--primary); }
+
+.segment.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--white);
+}
+
+.role-note {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 1rem;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  margin-bottom: 1.3rem;
+}
+
+.role-note i { color: var(--accent); margin-top: 0.15rem; }
+
+/* ---------------------------------------------------- dev reset link ----- */
+.dev-note {
+  background: var(--warning-bg);
+  border: 1px solid #e6d7ab;
+  color: var(--warning);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  font-size: var(--fs-sm);
+  margin-bottom: 1.2rem;
+  word-break: break-all;
+}
+
+.dev-note a { font-weight: 700; text-decoration: underline; }
+
+/* .link-button lives in global.css (shared with every page) */
+
+/* --------------------------------------------------------- responsive ---- */
+@media (max-width: 900px) {
+  .auth-layout { grid-template-columns: 1fr; }
+
+  .auth-brand {
+    min-height: 240px;
+    padding: 1.6rem 1.4rem 2rem;
+  }
+
+  .auth-brand-copy h1 { font-size: 1.6rem; }
+  .auth-brand-footer { display: none; }
+
+  .auth-panel { padding: 2.2rem 1.2rem 3rem; }
+}

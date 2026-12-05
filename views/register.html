@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Account | Swastik Architects</title>
+  <meta name="description" content="Create your Swastik Architects client account to track projects, designs and documents.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/images/default-avatar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/fa/all.min.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/login.css">
+</head>
+<body data-auth="{{authState}}">
+  <nav class="site-nav is-solid" aria-label="Main navigation">
+    <div class="container">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>
+          {{companyName}}
+          <span class="brand-sub">Architects</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <div class="nav-drawer" id="nav-drawer">
+        <!-- identical for every visitor — the account controls live in .nav-actions -->
+        {{siteNavLinks}}
+        <div class="drawer-actions">
+          <a class="btn btn-primary" href="/#contact">Book Consultation</a>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <!-- signed out -->
+        <a class="btn btn-ghost-light" href="/login" data-when="guest">Login</a>
+
+        <!-- signed in: avatar → own dashboard, then logout -->
+        <a class="nav-account" href="{{authHref}}" data-when="user" aria-label="My account" title="My account">
+          <img src="{{authAvatar}}" alt="" width="36" height="36">
+        </a>
+        <button class="btn btn-ghost-light" type="button" data-when="user" data-logout>Logout</button>
+
+        <a class="btn btn-light" href="/#contact">Book Consultation</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="auth-layout">
+    <!-- ===================================================== brand panel -->
+    <section class="auth-brand" aria-label="About Swastik Architects">
+
+      <div class="auth-brand-copy">
+        <h1>Swastik Architects</h1>
+        <p class="tagline">Where You Dream, We Build.</p>
+        <p>
+          Your vision. Our expertise.<br>
+          Together, we create meaningful spaces.
+        </p>
+      </div>
+
+      <p class="auth-brand-footer">&copy; <span data-year>2026</span> Swastik Architects. All Rights Reserved.</p>
+    </section>
+
+    <!-- ======================================================= form panel -->
+    <section class="auth-panel">
+      <div class="auth-card wide">
+        <p class="eyebrow">Join the portal</p>
+        <h2>Create Account</h2>
+        <p class="auth-sub">
+          Register to track projects, receive updates and book design consultations.
+        </p>
+
+        <div class="role-note">
+          <i class="fa-solid fa-user-lock" aria-hidden="true"></i>
+          <span>
+            New accounts are always created as <strong>Client</strong> accounts.
+            Administrator access is provisioned separately by the firm.
+          </span>
+        </div>
+
+        <form class="auth-form" id="register-form" novalidate>
+          <div class="form-group">
+            <label for="name">Full Name <span class="req" aria-hidden="true">*</span></label>
+            <input class="form-control" type="text" id="name" name="name" autocomplete="name" maxlength="255" required>
+            <span class="field-error" data-error-for="name"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input class="form-control" type="email" id="email" name="email" autocomplete="email" maxlength="255" required>
+              <span class="field-error" data-error-for="email"></span>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone <span class="req" aria-hidden="true">*</span></label>
+              <input class="form-control" type="tel" id="phone" name="phone" autocomplete="tel" maxlength="50" required>
+              <span class="field-error" data-error-for="phone"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password <span class="req" aria-hidden="true">*</span></label>
+            <div class="input-icon">
+              <i class="fa-solid fa-lock" aria-hidden="true"></i>
+              <input class="form-control" type="password" id="password" name="password" autocomplete="new-password" required>
+              <button class="toggle-password" type="button" aria-label="Show password">
+                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="strength-meter" id="strength-meter" data-score="0" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <span class="strength-label" id="strength-label" aria-live="polite">
+              Use 8+ characters with upper, lower, number and special character.
+            </span>
+            <span class="field-error" data-error-for="password"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="confirm">Confirm Password <span class="req" aria-hidden="true">*</span></label>
+            <div class="input-icon">
+              <i class="fa-solid fa-lock" aria-hidden="true"></i>
+              <input class="form-control" type="password" id="confirm" name="confirm" autocomplete="new-password" required>
+            </div>
+            <span class="field-error" data-error-for="confirm"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Address</label>
+            <input class="form-control" type="text" id="address" name="address" autocomplete="street-address">
+            <span class="field-error" data-error-for="address"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="city">City</label>
+              <input class="form-control" type="text" id="city" name="city" autocomplete="address-level2" maxlength="100">
+              <span class="field-error" data-error-for="city"></span>
+            </div>
+            <div class="form-group">
+              <label for="state">State</label>
+              <input class="form-control" type="text" id="state" name="state" autocomplete="address-level1" maxlength="100">
+              <span class="field-error" data-error-for="state"></span>
+            </div>
+          </div>
+
+          <label class="checkbox" style="margin: .4rem 0 1.4rem;">
+            <input type="checkbox" id="terms" required>
+            I agree to be contacted about my enquiry and project.
+          </label>
+          <span class="field-error" data-error-for="terms"></span>
+
+          <button class="btn btn-primary btn-block" type="submit" id="register-submit">Create Account</button>
+        </form>
+
+        <p class="auth-alt">
+          Already have an account?
+          <a href="/login">Sign In</a>
+        </p>
+
+        <div class="auth-links" style="margin-top: 1rem; text-align: center;">
+          <a href="/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to website</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/global.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile | Swastik Architects Client Portal</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/images/default-avatar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/fa/all.min.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body class="portal" data-page="profile">
+  <a class="skip-link" href="#portal-main">Skip to main content</a>
+
+    <nav class="portal-nav nav-solid" aria-label="Main navigation">
+    <div class="container">
+      <a class="brand" href="/client/dashboard">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Swastik Architects</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <div class="nav-drawer" id="nav-drawer">
+        <!-- identical to the website's navigation -->
+        {{siteNavLinks}}
+        <div class="drawer-actions">
+          <a class="btn btn-primary" href="/#contact">Book Consultation</a>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <a class="icon-btn" href="/client/notifications" data-notifications-link aria-label="Notifications">
+          <i class="fa-regular fa-bell" aria-hidden="true"></i>
+          <span class="badge-count d-none" data-unread-count>0</span>
+        </a>
+        <a class="nav-account" href="/client/profile" aria-label="My account" title="My account">
+          <img src="/images/default-avatar.svg" alt="" width="36" height="36" data-user-avatar>
+        </a>
+        <button class="btn btn-ghost-light" type="button" data-logout>Logout</button>
+        <a class="btn btn-light" href="/#contact">Book Consultation</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="portal-main" id="portal-main">
+    <div class="container">
+      <div class="portal-section-head">
+        <div>
+          <p class="eyebrow">Your account</p>
+          <h1 style="font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: .3rem;">Profile</h1>
+          <p>Keep your contact details up to date.</p>
+        </div>
+      </div>
+
+      <div class="panel-split">
+        <section class="panel" aria-labelledby="profile-photo-title">
+          <h3 id="profile-photo-title">Profile Photo</h3>
+          <div style="display:flex; align-items:center; gap:1.2rem;">
+            <img id="profile-avatar" src="/images/default-avatar.svg" alt="Profile photo"
+                 style="width:96px; height:96px; border-radius:50%; object-fit:cover; border:1px solid var(--line);">
+            <div>
+              <p style="margin:0; font-weight:600;" id="profile-name">—</p>
+              <p class="muted" style="margin:.2rem 0 .8rem; font-size:var(--fs-sm);" id="profile-email">—</p>
+              <p class="muted" style="margin:0; font-size:var(--fs-xs);" id="profile-meta">—</p>
+            </div>
+          </div>
+
+          <div class="role-note" style="margin-top:1.4rem;">
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span>
+              Your email address is your login identity. To change it, please contact the
+              administrator so the change can be verified.
+            </span>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="profile-form-title">
+          <h3 id="profile-form-title">Edit Details</h3>
+          <form id="profile-form" novalidate>
+            <div class="form-group">
+              <label for="name">Full Name <span class="req" aria-hidden="true">*</span></label>
+              <input class="form-control" type="text" id="name" name="name" maxlength="255" required>
+              <span class="field-error" data-error-for="name"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input class="form-control" type="email" id="email" name="email" disabled>
+              <span class="form-hint">Locked — contact the administrator to change your email.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input class="form-control" type="tel" id="phone" name="phone" maxlength="50">
+              <span class="field-error" data-error-for="phone"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="address">Address</label>
+              <input class="form-control" type="text" id="address" name="address">
+              <span class="field-error" data-error-for="address"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="city">City</label>
+                <input class="form-control" type="text" id="city" name="city" maxlength="100">
+                <span class="field-error" data-error-for="city"></span>
+              </div>
+              <div class="form-group">
+                <label for="state">State</label>
+                <input class="form-control" type="text" id="state" name="state" maxlength="100">
+                <span class="field-error" data-error-for="state"></span>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit" id="profile-submit">Save Changes</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="portal-footer">
+    &copy; <span data-year>2026</span> Swastik Architects · Where You Dream, We Build.
+  </footer>
+
+  <script src="/js/global.js"></script>
+  <script src="/js/client.js"></script>
+</body>
+</html>

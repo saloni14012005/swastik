@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Illustration of a modern villa">
+
+  
+  <defs>
+    <linearGradient id="bg-v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2efe8"/>
+      <stop offset="100%" stop-color="#e3ded3"/>
+    </linearGradient>
+    <pattern id="grid-v" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#1c1c1c" stroke-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg-v)"/>
+  <rect width="1200" height="800" fill="url(#grid-v)"/>
+  <circle cx="1010" cy="150" r="70" fill="#a88a55" fill-opacity="0.35"/>
+  <line x1="0" y1="640" x2="1200" y2="640" stroke="#1c1c1c" stroke-opacity="0.45" stroke-width="3"/>
+  <g stroke="#1c1c1c" fill="none" stroke-width="4">
+    <path d="M300 640 L300 400 L560 260 L820 400 L820 640"/>
+    <path d="M300 400 L560 260 L820 400"/>
+    <line x1="340" y1="640" x2="340" y2="440"/>
+    <line x1="780" y1="640" x2="780" y2="440"/>
+    <rect x="470" y="470" width="180" height="170" fill="#d8cbb8" fill-opacity="0.55"/>
+    <rect x="370" y="470" width="70" height="70" fill="#a88a55" fill-opacity="0.35"/>
+    <rect x="660" y="470" width="70" height="70" fill="#a88a55" fill-opacity="0.35"/>
+    <rect x="470" y="415" width="180" height="34" fill="#1c1c1c" fill-opacity="0.12"/>
+  </g>
+  <g stroke="#a88a55" stroke-width="3" fill="none">
+    <path d="M900 640 L900 520 M900 560 C860 540 850 500 880 480 M900 545 C940 525 950 490 925 470"/>
+    <circle cx="900" cy="470" r="34" fill="#a88a55" fill-opacity="0.25"/>
+    <path d="M180 640 L180 540 M180 575 C150 558 145 525 168 512"/>
+    <circle cx="180" cy="505" r="26" fill="#a88a55" fill-opacity="0.25"/>
+  </g>
+  <g stroke="#1c1c1c" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="8 8">
+    <line x1="300" y1="230" x2="820" y2="230"/>
+    <line x1="300" y1="215" x2="300" y2="245"/>
+    <line x1="820" y1="215" x2="820" y2="245"/>
+  </g>
+  <text x="560" y="215" text-anchor="middle" font-family="Helvetica, Arial" font-size="20" fill="#1c1c1c" fill-opacity="0.55">RESIDENTIAL · 01</text>
+
+</svg>

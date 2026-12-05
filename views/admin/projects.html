@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Swastik Architects Administration</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/images/default-avatar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/fa/all.min.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-shell" data-page="projects">
+  <a class="skip-link" href="#admin-main">Skip to main content</a>
+
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <a class="brand" href="/admin/dashboard">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span>Swastik Architects<span class="brand-sub">Administration</span></span>
+    </a>
+    <nav class="admin-nav" aria-label="Administration">
+      <p class="nav-group">Overview</p>
+      <a href="/admin/dashboard" data-nav="dashboard"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Dashboard</a>
+      <a href="/admin/reports" data-nav="reports"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Reports</a>
+      <p class="nav-group">People</p>
+      <a href="/admin/clients" data-nav="clients"><i class="fa-solid fa-users" aria-hidden="true"></i> Clients</a>
+      <a href="/admin/contact-messages" data-nav="contact-messages"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact Messages</a>
+      <a href="/admin/queries" data-nav="queries"><i class="fa-solid fa-comments" aria-hidden="true"></i> Client Queries</a>
+      <p class="nav-group">Work</p>
+      <a href="/admin/projects" data-nav="projects"><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i> Projects</a>
+      <a href="/admin/bookings" data-nav="bookings"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Bookings</a>
+      <a href="/admin/appointments" data-nav="appointments"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Appointments</a>
+      <a href="/admin/updates" data-nav="updates"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Project Updates</a>
+      <a href="/admin/designs" data-nav="designs"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i> Designs</a>
+      <a href="/admin/documents" data-nav="documents"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> Documents</a>
+      <p class="nav-group">Engagement</p>
+      <a href="/admin/feedback" data-nav="feedback"><i class="fa-solid fa-star" aria-hidden="true"></i> Feedback</a>
+      <a href="/admin/notifications" data-nav="notifications"><i class="fa-solid fa-bell" aria-hidden="true"></i> Notifications</a>
+      <p class="nav-group">System</p>
+      <a href="/admin/settings" data-nav="settings"><i class="fa-solid fa-gear" aria-hidden="true"></i> Settings</a>
+      <a href="/"><i class="fa-solid fa-globe" aria-hidden="true"></i> View website</a>
+    </nav>
+    <div class="sidebar-foot">
+      <button class="btn btn-outline btn-sm" type="button" data-logout style="width:100%">Logout</button>
+    </div>
+  </aside>
+
+  <div class="admin-scrim" data-scrim hidden></div>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <button class="admin-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-sidebar-toggle>
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <h1 class="page-title">Projects</h1>
+      <div class="topbar-spacer"></div>
+      <a class="icon-btn" href="/admin/notifications" data-notifications-link aria-label="Notifications">
+        <i class="fa-regular fa-bell" aria-hidden="true"></i>
+        <span class="badge-count d-none" data-unread-count>0</span>
+      </a>
+      <a class="admin-user" href="/admin/settings" aria-label="Administrator settings">
+        <img src="/images/default-avatar.svg" alt="" width="32" height="32" data-user-avatar>
+        <span data-user-name>Administrator</span>
+      </a>
+      <button class="btn btn-outline btn-sm" type="button" data-logout>
+        <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Logout
+      </button>
+    </header>
+
+    <main class="admin-content" id="admin-main">
+      <div class="admin-page-head">
+        <div>
+          <h1>Projects</h1>
+          <p>Create, update and track every project in the studio.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-primary" type="button" data-open-modal="project-form">New project</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input class="form-control" type="search" id="projects-search" placeholder="Search by project, location or type…" aria-label="Search projects">
+        </div>
+        <select class="form-control filter-select" id="projects-status" aria-label="Filter by project status">
+          <option value="">All statuses</option>
+          <option value="Planning">Planning</option>
+          <option value="Design">Design</option>
+          <option value="Approval">Approval</option>
+          <option value="Construction">Construction</option>
+          <option value="Interior">Interior</option>
+          <option value="Completed">Completed</option>
+        </select>
+      </div>
+
+      <section class="panel">
+        <div class="panel-body is-flush table-wrap">
+          <table class="data-table" id="projects-table">
+            <thead>
+              <tr>
+                <th scope="col">Project</th>
+                <th scope="col">Client</th>
+                <th scope="col">Location</th>
+                <th scope="col">Status</th>
+                <th scope="col">Progress</th>
+                <th scope="col">Start</th>
+                <th scope="col" class="cell-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="projects-body">
+              <tr><td colspan="7"><div class="loading-block"><div class="spinner" aria-hidden="true"></div><p>Loading projects…</p></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination" id="projects-pagination"></div>
+      </section>
+    </main>
+
+    <footer class="admin-content" style="padding-top:0">
+      <p class="muted" style="font-size:.78rem; margin:0;">
+        &copy; <span data-year>2026</span> Swastik Architects · Administration portal
+      </p>
+    </footer>
+  </div>
+
+  <!-- ================================================== new project modal -->
+  <div class="modal-backdrop is-wide" id="project-form" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="project-form-title">
+      <h3 id="project-form-title">New project</h3>
+      <form id="project-create-form" novalidate>
+        <div class="form-grid">
+          <div class="form-group is-full">
+            <label for="pf-client">Client</label>
+            <select class="form-control" id="pf-client" name="client_id" required>
+              <option value="">Loading clients…</option>
+            </select>
+            <span class="field-error" data-error-for="client_id"></span>
+          </div>
+          <div class="form-group">
+            <label for="pf-name">Project name</label>
+            <input class="form-control" id="pf-name" name="project_name" type="text" required maxlength="255" placeholder="Villa Nirvana">
+            <span class="field-error" data-error-for="project_name"></span>
+          </div>
+          <div class="form-group">
+            <label for="pf-type">Project type</label>
+            <input class="form-control" id="pf-type" name="project_type" type="text" required maxlength="100" placeholder="Residential Villa">
+            <span class="field-error" data-error-for="project_type"></span>
+          </div>
+          <div class="form-group">
+            <label for="pf-location">Location</label>
+            <input class="form-control" id="pf-location" name="location" type="text" required maxlength="255" placeholder="City, State">
+            <span class="field-error" data-error-for="location"></span>
+          </div>
+          <div class="form-group">
+            <label for="pf-architect">Lead architect</label>
+            <input class="form-control" id="pf-architect" name="architect" type="text" maxlength="255" placeholder="Optional">
+          </div>
+          <div class="form-group">
+            <label for="pf-status">Status</label>
+            <select class="form-control" id="pf-status" name="status">
+              <option value="Planning">Planning</option>
+              <option value="Design">Design</option>
+              <option value="Approval">Approval</option>
+              <option value="Construction">Construction</option>
+              <option value="Interior">Interior</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pf-progress">Progress (%)</label>
+            <input class="form-control" id="pf-progress" name="progress" type="number" min="0" max="100" value="0">
+          </div>
+          <div class="form-group">
+            <label for="pf-start">Start date</label>
+            <input class="form-control" id="pf-start" name="start_date" type="date">
+          </div>
+          <div class="form-group">
+            <label for="pf-end">Expected completion</label>
+            <input class="form-control" id="pf-end" name="expected_completion" type="date">
+          </div>
+          <div class="form-group">
+            <label for="pf-budget">Budget</label>
+            <input class="form-control" id="pf-budget" name="budget" type="text" maxlength="100" placeholder="Optional">
+          </div>
+          <div class="form-group is-full">
+            <label for="pf-description">Description</label>
+            <textarea class="form-control" id="pf-description" name="description" rows="3" maxlength="5000" placeholder="Scope and notes"></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" id="project-create-submit">Create project</button>
+          <button class="btn btn-outline" type="button" data-close-modal>Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =============================================== edit project modal -->
+  <div class="modal-backdrop is-wide" id="project-edit" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="project-edit-title">
+      <h3 id="project-edit-title">Edit project</h3>
+      <form id="project-edit-form" novalidate>
+        <input type="hidden" id="pe-id" name="id">
+        <div class="form-grid">
+          <div class="form-group is-full">
+            <label for="pe-name">Project name</label>
+            <input class="form-control" id="pe-name" name="project_name" type="text" required maxlength="255">
+            <span class="field-error" data-error-for="project_name"></span>
+          </div>
+          <div class="form-group">
+            <label for="pe-type">Project type</label>
+            <input class="form-control" id="pe-type" name="project_type" type="text" maxlength="100">
+          </div>
+          <div class="form-group">
+            <label for="pe-location">Location</label>
+            <input class="form-control" id="pe-location" name="location" type="text" maxlength="255">
+          </div>
+          <div class="form-group">
+            <label for="pe-architect">Lead architect</label>
+            <input class="form-control" id="pe-architect" name="architect" type="text" maxlength="255">
+          </div>
+          <div class="form-group">
+            <label for="pe-budget">Budget</label>
+            <input class="form-control" id="pe-budget" name="budget" type="text" maxlength="100">
+          </div>
+          <div class="form-group">
+            <label for="pe-status">Status</label>
+            <select class="form-control" id="pe-status" name="status">
+              <option value="Planning">Planning</option>
+              <option value="Design">Design</option>
+              <option value="Approval">Approval</option>
+              <option value="Construction">Construction</option>
+              <option value="Interior">Interior</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pe-progress">Progress (%)</label>
+            <input class="form-control" id="pe-progress" name="progress" type="number" min="0" max="100">
+            <span class="field-error" data-error-for="progress"></span>
+          </div>
+          <div class="form-group">
+            <label for="pe-start">Start date</label>
+            <input class="form-control" id="pe-start" name="start_date" type="date">
+          </div>
+          <div class="form-group">
+            <label for="pe-end">Expected completion</label>
+            <input class="form-control" id="pe-end" name="expected_completion" type="date">
+          </div>
+          <div class="form-group is-full">
+            <label for="pe-description">Description</label>
+            <textarea class="form-control" id="pe-description" name="description" rows="3" maxlength="5000"></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" id="project-edit-submit">Save changes</button>
+          <button class="btn btn-outline" type="button" data-close-modal>Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/global.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

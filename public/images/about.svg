@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Architectural drawing illustration">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f5f0"/>
+      <stop offset="100%" stop-color="#eae6dd"/>
+    </linearGradient>
+    <pattern id="fine" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0V30" fill="none" stroke="#1c1c1c" stroke-opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#paper)"/>
+  <rect width="1200" height="900" fill="url(#fine)"/>
+
+  <!-- plan -->
+  <g stroke="#1c1c1c" fill="none" stroke-width="3">
+    <rect x="120" y="120" width="620" height="470"/>
+    <line x1="120" y1="330" x2="740" y2="330"/>
+    <line x1="400" y1="120" x2="400" y2="590"/>
+    <path d="M400 220 A40 40 0 0 1 440 260" stroke-width="2"/>
+    <path d="M240 330 A36 36 0 0 0 276 366" stroke-width="2"/>
+    <rect x="160" y="160" width="90" height="50" stroke-width="2" stroke-opacity="0.6"/>
+    <rect x="470" y="400" width="130" height="70" stroke-width="2" stroke-opacity="0.6"/>
+    <rect x="470" y="490" width="70" height="60" stroke-width="2" stroke-opacity="0.6"/>
+  </g>
+
+  <!-- dimension lines -->
+  <g stroke="#a88a55" stroke-width="1.6">
+    <line x1="120" y1="80" x2="740" y2="80"/>
+    <line x1="120" y1="70" x2="120" y2="90"/>
+    <line x1="740" y1="70" x2="740" y2="90"/>
+    <line x1="800" y1="120" x2="800" y2="590"/>
+    <line x1="790" y1="120" x2="810" y2="120"/>
+    <line x1="790" y1="590" x2="810" y2="590"/>
+  </g>
+  <text x="420" y="70" font-family="Georgia, serif" font-size="22" fill="#a88a55" text-anchor="middle">12 400</text>
+  <text x="835" y="360" font-family="Georgia, serif" font-size="22" fill="#a88a55">8 200</text>
+
+  <!-- elevation -->
+  <g transform="translate(160,660)" stroke="#1c1c1c" fill="none" stroke-width="3">
+    <path d="M0 170 L0 60 L160 0 L320 60 L320 170 Z"/>
+    <line x1="0" y1="170" x2="560" y2="170"/>
+    <rect x="40" y="90" width="60" height="60" stroke-width="2"/>
+    <rect x="220" y="90" width="60" height="60" stroke-width="2"/>
+    <rect x="360" y="70" width="180" height="100" stroke-width="2"/>
+    <line x1="360" y1="120" x2="540" y2="120" stroke-width="2" stroke-opacity="0.6"/>
+  </g>
+
+  <!-- north arrow -->
+  <g transform="translate(1050,760)">
+    <circle r="52" fill="none" stroke="#1c1c1c" stroke-width="2"/>
+    <path d="M0 -40 L14 16 L0 4 L-14 16 Z" fill="#a88a55"/>
+    <text y="78" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#1c1c1c">N</text>
+  </g>
+
+  <!-- title block -->
+  <rect x="860" y="120" width="270" height="150" fill="none" stroke="#1c1c1c" stroke-width="3"/>
+  <text x="880" y="165" font-family="Georgia, serif" font-size="26" fill="#1c1c1c">SWASTIK</text>
+  <text x="880" y="200" font-family="Helvetica, Arial" font-size="17" fill="#555">GROUND FLOOR PLAN</text>
+  <text x="880" y="232" font-family="Helvetica, Arial" font-size="15" fill="#888">SCALE 1:100 · REV 04</text>
+</svg>

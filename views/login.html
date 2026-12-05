@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | Swastik Architects</title>
+  <meta name="description" content="Sign in to your Swastik Architects client or administrator account.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/images/default-avatar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/fa/all.min.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/login.css">
+</head>
+<body data-auth="{{authState}}">
+  <nav class="site-nav is-solid" aria-label="Main navigation">
+    <div class="container">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>
+          {{companyName}}
+          <span class="brand-sub">Architects</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <div class="nav-drawer" id="nav-drawer">
+        <!-- identical for every visitor — the account controls live in .nav-actions -->
+        {{siteNavLinks}}
+        <div class="drawer-actions">
+          <a class="btn btn-primary" href="/#contact">Book Consultation</a>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <!-- signed out -->
+        <a class="btn btn-ghost-light" href="/login" data-when="guest">Login</a>
+
+        <!-- signed in: avatar → own dashboard, then logout -->
+        <a class="nav-account" href="{{authHref}}" data-when="user" aria-label="My account" title="My account">
+          <img src="{{authAvatar}}" alt="" width="36" height="36">
+        </a>
+        <button class="btn btn-ghost-light" type="button" data-when="user" data-logout>Logout</button>
+
+        <a class="btn btn-light" href="/#contact">Book Consultation</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="auth-layout">
+    <!-- ===================================================== brand panel -->
+    <section class="auth-brand" aria-label="About Swastik Architects">
+
+      <div class="auth-brand-copy">
+        <h1>Swastik Architects</h1>
+        <p class="tagline">Where You Dream, We Build.</p>
+        <p>
+          Your vision. Our expertise.<br>
+          Together, we create meaningful spaces.
+        </p>
+      </div>
+
+      <p class="auth-brand-footer">&copy; <span data-year>2026</span> Swastik Architects. All Rights Reserved.</p>
+    </section>
+
+    <!-- ======================================================= form panel -->
+    <section class="auth-panel">
+      <div class="auth-card">
+        <p class="eyebrow">Account access</p>
+        <h2>Welcome Back</h2>
+        <p class="auth-sub">Sign in to manage your projects, appointments and documents.</p>
+
+        <div class="role-note">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          <span>
+            <strong>Account type:</strong> choose where you belong —
+            <strong>Client</strong> for the project portal, <strong>Admin</strong> for the
+            administration panel. Your actual role is always determined by your account on the server.
+          </span>
+        </div>
+
+        <div class="segmented" role="tablist" aria-label="Account type">
+          <button type="button" class="segment is-active" role="tab" aria-selected="true" data-role="client">
+            <i class="fa-regular fa-user" aria-hidden="true"></i> Client
+          </button>
+          <button type="button" class="segment" role="tab" aria-selected="false" data-role="admin">
+            <i class="fa-solid fa-user-shield" aria-hidden="true"></i> Admin
+          </button>
+        </div>
+
+        <form class="auth-form" id="login-form" novalidate>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <div class="input-icon">
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              <input class="form-control" type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+            </div>
+            <span class="field-error" data-error-for="email"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-icon">
+              <i class="fa-solid fa-lock" aria-hidden="true"></i>
+              <input class="form-control" type="password" id="password" name="password" autocomplete="current-password" placeholder="••••••••" required>
+              <button class="toggle-password" type="button" aria-label="Show password">
+                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+            <span class="field-error" data-error-for="password"></span>
+          </div>
+
+          <div class="auth-row">
+            <label class="checkbox">
+              <input type="checkbox" id="remember" name="remember" checked>
+              Remember Me
+            </label>
+            <a href="/forgot-password">Forgot Password?</a>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit" id="login-submit">Login</button>
+        </form>
+
+        <p class="auth-alt">
+          Don't have an account?
+          <a href="/register">Create Account</a>
+        </p>
+
+        <div class="auth-links" style="margin-top: 1rem; text-align: center;">
+          <a href="/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to website</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/global.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

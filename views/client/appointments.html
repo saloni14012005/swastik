@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appointments | Swastik Architects Client Portal</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/images/default-avatar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/fa/all.min.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body class="portal" data-page="appointments">
+  <a class="skip-link" href="#portal-main">Skip to main content</a>
+
+    <nav class="portal-nav nav-solid" aria-label="Main navigation">
+    <div class="container">
+      <a class="brand" href="/client/dashboard">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Swastik Architects</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <div class="nav-drawer" id="nav-drawer">
+        <!-- identical to the website's navigation -->
+        {{siteNavLinks}}
+        <div class="drawer-actions">
+          <a class="btn btn-primary" href="/#contact">Book Consultation</a>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <a class="icon-btn" href="/client/notifications" data-notifications-link aria-label="Notifications">
+          <i class="fa-regular fa-bell" aria-hidden="true"></i>
+          <span class="badge-count d-none" data-unread-count>0</span>
+        </a>
+        <a class="nav-account" href="/client/profile" aria-label="My account" title="My account">
+          <img src="/images/default-avatar.svg" alt="" width="36" height="36" data-user-avatar>
+        </a>
+        <button class="btn btn-ghost-light" type="button" data-logout>Logout</button>
+        <a class="btn btn-light" href="/#contact">Book Consultation</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="portal-main" id="portal-main">
+    <div class="container">
+      <div class="portal-section-head">
+        <div>
+          <p class="eyebrow">Your schedule</p>
+          <h1 style="font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: .3rem;">Appointments</h1>
+          <p>Confirmed meetings, site visits and reviews.</p>
+        </div>
+        <a class="btn btn-primary btn-sm" href="/client/book-design">Book a consultation</a>
+      </div>
+
+      <div id="appointments-panel">
+        <div class="loading-block"><div class="spinner" aria-hidden="true"></div><p>Loading appointments…</p></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="portal-footer">
+    &copy; <span data-year>2026</span> Swastik Architects · Where You Dream, We Build.
+  </footer>
+
+  <script src="/js/global.js"></script>
+  <script src="/js/client.js"></script>
+</body>
+</html>

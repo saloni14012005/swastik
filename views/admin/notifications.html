@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notifications | Swastik Architects Administration</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/images/default-avatar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/fa/all.min.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-shell" data-page="notifications">
+  <a class="skip-link" href="#admin-main">Skip to main content</a>
+
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <a class="brand" href="/admin/dashboard">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span>Swastik Architects<span class="brand-sub">Administration</span></span>
+    </a>
+    <nav class="admin-nav" aria-label="Administration">
+      <p class="nav-group">Overview</p>
+      <a href="/admin/dashboard" data-nav="dashboard"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Dashboard</a>
+      <a href="/admin/reports" data-nav="reports"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Reports</a>
+      <p class="nav-group">People</p>
+      <a href="/admin/clients" data-nav="clients"><i class="fa-solid fa-users" aria-hidden="true"></i> Clients</a>
+      <a href="/admin/contact-messages" data-nav="contact-messages"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact Messages</a>
+      <a href="/admin/queries" data-nav="queries"><i class="fa-solid fa-comments" aria-hidden="true"></i> Client Queries</a>
+      <p class="nav-group">Work</p>
+      <a href="/admin/projects" data-nav="projects"><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i> Projects</a>
+      <a href="/admin/bookings" data-nav="bookings"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Bookings</a>
+      <a href="/admin/appointments" data-nav="appointments"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Appointments</a>
+      <a href="/admin/updates" data-nav="updates"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Project Updates</a>
+      <a href="/admin/designs" data-nav="designs"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i> Designs</a>
+      <a href="/admin/documents" data-nav="documents"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> Documents</a>
+      <p class="nav-group">Engagement</p>
+      <a href="/admin/feedback" data-nav="feedback"><i class="fa-solid fa-star" aria-hidden="true"></i> Feedback</a>
+      <a href="/admin/notifications" data-nav="notifications"><i class="fa-solid fa-bell" aria-hidden="true"></i> Notifications</a>
+      <p class="nav-group">System</p>
+      <a href="/admin/settings" data-nav="settings"><i class="fa-solid fa-gear" aria-hidden="true"></i> Settings</a>
+      <a href="/"><i class="fa-solid fa-globe" aria-hidden="true"></i> View website</a>
+    </nav>
+    <div class="sidebar-foot">
+      <button class="btn btn-outline btn-sm" type="button" data-logout style="width:100%">Logout</button>
+    </div>
+  </aside>
+
+  <div class="admin-scrim" data-scrim hidden></div>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <button class="admin-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-sidebar-toggle>
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <h1 class="page-title">Notifications</h1>
+      <div class="topbar-spacer"></div>
+      <a class="icon-btn" href="/admin/notifications" data-notifications-link aria-label="Notifications">
+        <i class="fa-regular fa-bell" aria-hidden="true"></i>
+        <span class="badge-count d-none" data-unread-count>0</span>
+      </a>
+      <a class="admin-user" href="/admin/settings" aria-label="Administrator settings">
+        <img src="/images/default-avatar.svg" alt="" width="32" height="32" data-user-avatar>
+        <span data-user-name>Administrator</span>
+      </a>
+      <button class="btn btn-outline btn-sm" type="button" data-logout>
+        <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Logout
+      </button>
+    </header>
+
+    <main class="admin-content" id="admin-main">
+      <div class="admin-page-head">
+        <div>
+          <h1>Notifications</h1>
+          <p>Send an announcement, and keep track of your own account alerts.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-outline" type="button" id="mark-all-read">Mark all read</button>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <!-- compose -->
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Send a notification</h2>
+              <p class="panel-sub">Delivered instantly inside the recipient's portal.</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <form id="notification-form" novalidate>
+              <div class="form-group">
+                <label for="nt-target">Recipients</label>
+                <select class="form-control" id="nt-target" name="target" required>
+                  <option value="admins">All administrators</option>
+                  <option value="clients">All clients</option>
+                  <option value="user">A single account</option>
+                </select>
+              </div>
+
+              <div class="form-group" id="nt-user-group" hidden>
+                <label for="nt-user">Account</label>
+                <select class="form-control" id="nt-user" name="user_id">
+                  <option value="">Loading accounts…</option>
+                </select>
+                <span class="field-error" data-error-for="user_id"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="nt-title">Title</label>
+                <input class="form-control" id="nt-title" name="title" type="text" required maxlength="255"
+                       placeholder="Office closed this Friday">
+                <span class="field-error" data-error-for="title"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="nt-message">Message</label>
+                <textarea class="form-control" id="nt-message" name="message" rows="4" required maxlength="2000"
+                          placeholder="Write the announcement exactly as it should appear."></textarea>
+                <span class="field-error" data-error-for="message"></span>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit" id="notification-submit">Send notification</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- inbox -->
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Your inbox</h2>
+              <p class="panel-sub">Alerts generated by client activity.</p>
+            </div>
+          </div>
+          <div class="panel-body is-flush" id="notifications-panel">
+            <div class="loading-block"><div class="spinner" aria-hidden="true"></div><p>Loading notifications…</p></div>
+          </div>
+          <div class="pagination" id="notifications-pagination"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="admin-content" style="padding-top:0">
+      <p class="muted" style="font-size:.78rem; margin:0;">
+        &copy; <span data-year>2026</span> Swastik Architects · Administration portal
+      </p>
+    </footer>
+  </div>
+
+  <script src="/js/global.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

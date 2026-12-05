@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Swastik Architects Client Portal</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/images/default-avatar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/fa/all.min.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body class="portal" data-page="dashboard">
+  <a class="skip-link" href="#portal-main">Skip to main content</a>
+
+  <!-- ======================================================== top bar -->
+    <nav class="portal-nav nav-solid" aria-label="Main navigation">
+    <div class="container">
+      <a class="brand" href="/client/dashboard">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Swastik Architects</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <div class="nav-drawer" id="nav-drawer">
+        <!-- identical to the website's navigation -->
+        {{siteNavLinks}}
+        <div class="drawer-actions">
+          <a class="btn btn-primary" href="/#contact">Book Consultation</a>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <a class="icon-btn" href="/client/notifications" data-notifications-link aria-label="Notifications">
+          <i class="fa-regular fa-bell" aria-hidden="true"></i>
+          <span class="badge-count d-none" data-unread-count>0</span>
+        </a>
+        <a class="nav-account" href="/client/profile" aria-label="My account" title="My account">
+          <img src="/images/default-avatar.svg" alt="" width="36" height="36" data-user-avatar>
+        </a>
+        <button class="btn btn-ghost-light" type="button" data-logout>Logout</button>
+        <a class="btn btn-light" href="/#contact">Book Consultation</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========================================================== hero -->
+  <header class="portal-hero">
+    <div class="container">
+      <p class="eyebrow">Welcome to Swastik Architects</p>
+      <h1>Where You Dream, We Build.</h1>
+      <p class="tagline">Welcome to Swastik Architects, <span data-user-name>Client</span>.</p>
+      <p class="copy">
+        Manage your projects, appointments, designs and communication from one place.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="/#projects">Explore Swastik Architects</a>
+        <a class="btn btn-ghost-light" href="/client/book-design">Book a Design Consultation</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================== main -->
+  <main class="portal-main" id="portal-main">
+    <div class="container">
+      <!-- stats -->
+      <section class="portal-section" aria-labelledby="stats-title">
+        <div class="portal-section-head">
+          <div>
+            <h2 id="stats-title">Your Project Snapshot</h2>
+            <p>A quick look at where things stand.</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="/client/projects">View all projects</a>
+        </div>
+
+        <div class="stat-grid" id="stat-grid">
+          <div class="stat-card"><div class="loading-block">Loading…</div></div>
+        </div>
+      </section>
+
+      <!-- action cards -->
+      <section class="portal-section" aria-labelledby="actions-title">
+        <div class="portal-section-head">
+          <div>
+            <h2 id="actions-title">Quick Actions</h2>
+            <p>Everything your project needs, one click away.</p>
+          </div>
+        </div>
+
+        <div class="action-grid">
+          <a class="action-card" href="/client/book-design">
+            <i class="action-icon fa-solid fa-calendar-check" aria-hidden="true"></i>
+            <h3>Book Design</h3>
+            <p>Schedule a design consultation for a new or ongoing project.</p>
+            <span class="card-cta">Book now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </a>
+
+          <a class="action-card" href="/client/projects">
+            <i class="action-icon fa-solid fa-compass-drafting" aria-hidden="true"></i>
+            <h3>My Projects</h3>
+            <p><span id="card-active">—</span> active and <span id="card-completed">—</span> completed projects.</p>
+            <span class="card-cta">Open <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </a>
+
+          <a class="action-card" href="/client/updates">
+            <i class="action-icon fa-solid fa-chart-line" aria-hidden="true"></i>
+            <h3>Project Updates</h3>
+            <p id="latest-update">Loading the latest update…</p>
+            <span class="card-cta">See updates <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </a>
+
+          <a class="action-card" href="/client/feedback">
+            <i class="action-icon fa-solid fa-star" aria-hidden="true"></i>
+            <h3>Feedback</h3>
+            <p>Share how your project experience is going.</p>
+            <span class="card-cta">Give feedback <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </a>
+
+          <a class="action-card" href="/client/documents">
+            <i class="action-icon fa-solid fa-file-lines" aria-hidden="true"></i>
+            <h3>Documents</h3>
+            <p id="doc-summary">Loading documents…</p>
+            <span class="card-cta">View documents <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </a>
+
+          <a class="action-card" href="/client/appointments">
+            <i class="action-icon fa-regular fa-calendar" aria-hidden="true"></i>
+            <h3>Appointments</h3>
+            <p id="appt-summary">Loading appointments…</p>
+            <span class="card-cta">View schedule <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- recent activity -->
+      <section class="portal-section" aria-labelledby="activity-title">
+        <div class="portal-section-head">
+          <div>
+            <h2 id="activity-title">Recent Activity</h2>
+            <p>The latest updates across your projects.</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="/client/updates">All updates</a>
+        </div>
+
+        <div class="panel" id="activity-panel">
+          <div class="loading-block"><div class="spinner" aria-hidden="true"></div><p>Loading activity…</p></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="portal-footer">
+    &copy; <span data-year>2026</span> Swastik Architects · Where You Dream, We Build.
+  </footer>
+
+  <script src="/js/global.js"></script>
+  <script src="/js/client.js"></script>
+</body>
+</html>

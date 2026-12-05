@@ -1,0 +1,13 @@
+node_modules/
+.env
+npm-debug.log*
+logs/
+mysqld_err.log
+mysqld_out.log
+uploads/documents/*
+uploads/designs/*
+uploads/projects/*
+!uploads/documents/.gitkeep
+!uploads/designs/.gitkeep
+!uploads/projects/.gitkeep
+.DS_Store

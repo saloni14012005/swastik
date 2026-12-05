@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback | Swastik Architects Client Portal</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/images/default-avatar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/fa/all.min.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body class="portal" data-page="feedback">
+  <a class="skip-link" href="#portal-main">Skip to main content</a>
+
+    <nav class="portal-nav nav-solid" aria-label="Main navigation">
+    <div class="container">
+      <a class="brand" href="/client/dashboard">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Swastik Architects</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <div class="nav-drawer" id="nav-drawer">
+        <!-- identical to the website's navigation -->
+        {{siteNavLinks}}
+        <div class="drawer-actions">
+          <a class="btn btn-primary" href="/#contact">Book Consultation</a>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <a class="icon-btn" href="/client/notifications" data-notifications-link aria-label="Notifications">
+          <i class="fa-regular fa-bell" aria-hidden="true"></i>
+          <span class="badge-count d-none" data-unread-count>0</span>
+        </a>
+        <a class="nav-account" href="/client/profile" aria-label="My account" title="My account">
+          <img src="/images/default-avatar.svg" alt="" width="36" height="36" data-user-avatar>
+        </a>
+        <button class="btn btn-ghost-light" type="button" data-logout>Logout</button>
+        <a class="btn btn-light" href="/#contact">Book Consultation</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="portal-main" id="portal-main">
+    <div class="container">
+      <div class="portal-section-head">
+        <div>
+          <p class="eyebrow">Tell us how we're doing</p>
+          <h1 style="font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: .3rem;">Feedback</h1>
+          <p>Rate a project and share a few words — it goes straight to the team.</p>
+        </div>
+      </div>
+
+      <div class="panel-split">
+        <section class="panel" aria-labelledby="feedback-form-title">
+          <h3 id="feedback-form-title">Submit Feedback</h3>
+          <form id="feedback-form" novalidate>
+            <div class="form-group">
+              <label for="project_id">Project <span class="req" aria-hidden="true">*</span></label>
+              <select class="form-control" id="project_id" name="project_id" required>
+                <option value="">Select a project…</option>
+              </select>
+              <span class="field-error" data-error-for="project_id"></span>
+            </div>
+
+            <div class="form-group">
+              <span class="rating-label" style="display:block; font-size: var(--fs-sm); font-weight:500; margin-bottom:.5rem;">
+                Rating <span class="req" aria-hidden="true">*</span>
+              </span>
+              <div class="star-rating" id="star-rating" role="radiogroup" aria-label="Rating from 1 to 5">
+                <button type="button" class="star" data-value="1" role="radio" aria-checked="false" aria-label="1 star"><i class="fa-regular fa-star"></i></button>
+                <button type="button" class="star" data-value="2" role="radio" aria-checked="false" aria-label="2 stars"><i class="fa-regular fa-star"></i></button>
+                <button type="button" class="star" data-value="3" role="radio" aria-checked="false" aria-label="3 stars"><i class="fa-regular fa-star"></i></button>
+                <button type="button" class="star" data-value="4" role="radio" aria-checked="false" aria-label="4 stars"><i class="fa-regular fa-star"></i></button>
+                <button type="button" class="star" data-value="5" role="radio" aria-checked="false" aria-label="5 stars"><i class="fa-regular fa-star"></i></button>
+              </div>
+              <input type="hidden" id="rating" name="rating" value="">
+              <span class="field-error" data-error-for="rating"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+              <textarea class="form-control" id="message" name="message" rows="5" maxlength="5000" required></textarea>
+              <span class="field-error" data-error-for="message"></span>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit" id="feedback-submit">Submit Feedback</button>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="feedback-history-title">
+          <h3 id="feedback-history-title">Your Previous Feedback</h3>
+          <div id="feedback-history">
+            <div class="loading-block"><div class="spinner" aria-hidden="true"></div><p>Loading…</p></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="portal-footer">
+    &copy; <span data-year>2026</span> Swastik Architects · Where You Dream, We Build.
+  </footer>
+
+  <script src="/js/global.js"></script>
+  <script src="/js/client.js"></script>
+</body>
+</html>

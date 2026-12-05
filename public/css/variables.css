@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Swastik Architects — design tokens
+   Every colour, font, spacing and shadow used by the site lives here so the
+   palette stays consistent (no hard-coded colours in component stylesheets).
+   ========================================================================== */
+
+:root {
+  /* --- palette ---------------------------------------------------------- */
+  --primary: #1c1c1c;
+  --primary-soft: #2c2c2c;
+  --secondary: #d8cbb8;
+  --accent: #a88a55;
+  --accent-dark: #8c7244;
+  --background: #f7f5f0;
+  --white: #ffffff;
+  --text: #2c2c2c;
+  --muted: #777777;
+  --line: #e8e6e1;
+  --line-strong: #d8d5cd;
+
+  /* semantic */
+  --success: #2f6b4f;
+  --success-bg: #e8f1ec;
+  --warning: #9a7b2f;
+  --warning-bg: #f7f0dd;
+  --danger: #a4413d;
+  --danger-bg: #f7e9e8;
+  --info: #3c5a76;
+  --info-bg: #e9eef3;
+
+  /* --- typography ------------------------------------------------------- */
+  --font-heading: 'Playfair Display', 'Georgia', serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --fs-hero: clamp(2.6rem, 6vw, 4.6rem);
+  --fs-h1: clamp(2rem, 4vw, 3rem);
+  --fs-h2: clamp(1.6rem, 3vw, 2.3rem);
+  --fs-h3: clamp(1.2rem, 2vw, 1.5rem);
+  --fs-body: 1rem;
+  --fs-sm: 0.9rem;
+  --fs-xs: 0.78rem;
+
+  /* --- spacing / layout -------------------------------------------------- */
+  --section-pad: clamp(3.5rem, 7vw, 6.5rem);
+  --container: 1200px;
+  --container-narrow: 940px;
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 10px;
+
+  /* --- effects ----------------------------------------------------------- */
+  --shadow-sm: 0 1px 3px rgba(28, 28, 28, 0.07);
+  --shadow: 0 8px 28px rgba(28, 28, 28, 0.09);
+  --shadow-lg: 0 22px 55px rgba(28, 28, 28, 0.16);
+  --transition: 200ms ease;
+  --transition-slow: 420ms ease;
+
+  /* --- header ------------------------------------------------------------ */
+  --navbar-h: 76px;
+}

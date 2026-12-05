@@ -1,0 +1,284 @@
+/* ==========================================================================
+   Swastik Architects — public navigation
+   Transparent over the hero, solid once the page scrolls.
+   ========================================================================== */
+
+.site-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1000;
+  transition: background var(--transition), box-shadow var(--transition),
+    border-color var(--transition);
+  border-bottom: 1px solid transparent;
+}
+
+.site-nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: var(--navbar-h);
+}
+
+/* -------------------------------------------------------------- brand ---- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--white);
+  transition: color var(--transition);
+  white-space: nowrap;
+}
+
+.brand .brand-mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  font-size: 0.95rem;
+  color: var(--accent);
+  flex: none;
+}
+
+.brand .brand-sub {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.58rem;
+  letter-spacing: 0.34em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* --------------------------------------------------------------- links --- */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 2vw, 1.8rem);
+  list-style: none;
+  margin: 0;
+}
+
+.nav-links a {
+  font-size: 0.83rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.86);
+  padding: 0.4rem 0;
+  position: relative;
+  transition: color var(--transition);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current='page'] {
+  color: var(--white);
+}
+
+.nav-links a:hover::after,
+.nav-links a[aria-current='page']::after {
+  width: 100%;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.nav-actions .btn {
+  padding: 0.6rem 1.25rem;
+  font-size: 0.8rem;
+}
+
+/* ------------------------------------------------- session variants ---- *
+ * <body data-auth="guest|user"> is written by the server, and the markup
+ * ships BOTH variants of the account control — so the right one is on screen
+ * at first paint (no flash) and the menu links stay identical for everyone.
+ */
+[data-auth='user'] [data-when='guest'] { display: none !important; }
+[data-auth='guest'] [data-when='user'] { display: none !important; }
+
+/* avatar / profile chip shown instead of a text label once signed in */
+.nav-account {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  overflow: hidden;
+  transition: border-color var(--transition);
+}
+
+.nav-account img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nav-account:hover { border-color: var(--accent); }
+
+/* -------------------------------------------------- solid bar variants --- *
+ * `.nav-solid` marks a bar that is ALWAYS solid white (the client portal
+ * sits on page content, never over a hero) — it shares every rule below
+ * with `.site-nav.is-scrolled` / `.site-nav.is-solid`, so all bars on the
+ * site look and behave the same.
+ */
+.site-nav.is-scrolled .nav-account,
+.site-nav.is-solid .nav-account,
+.nav-solid .nav-account { border-color: var(--primary); }
+
+.site-nav.is-scrolled .nav-account:hover,
+.site-nav.is-solid .nav-account:hover,
+.nav-solid .nav-account:hover { border-color: var(--accent); }
+
+/* ----------------------------------------------------------- scrolled ---- */
+.site-nav.is-scrolled,
+.site-nav.is-solid,
+.nav-solid {
+  background: var(--white);
+  border-bottom-color: var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.site-nav.is-scrolled .brand,
+.site-nav.is-solid .brand,
+.nav-solid .brand {
+  color: var(--primary);
+}
+
+.site-nav.is-scrolled .nav-links a,
+.site-nav.is-solid .nav-links a,
+.nav-solid .nav-links a {
+  color: var(--primary-soft);
+}
+
+.site-nav.is-scrolled .nav-links a:hover,
+.site-nav.is-scrolled .nav-links a[aria-current='page'],
+.site-nav.is-solid .nav-links a:hover,
+.site-nav.is-solid .nav-links a[aria-current='page'],
+.nav-solid .nav-links a:hover {
+  color: var(--accent);
+}
+
+.site-nav.is-scrolled .nav-links a::after,
+.site-nav.is-solid .nav-links a::after,
+.nav-solid .nav-links a::after {
+  background: var(--accent);
+}
+
+.site-nav.is-scrolled .btn-ghost-light,
+.site-nav.is-solid .btn-ghost-light,
+.nav-solid .btn-ghost-light {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.site-nav.is-scrolled .btn-ghost-light:hover,
+.site-nav.is-solid .btn-ghost-light:hover,
+.nav-solid .btn-ghost-light:hover {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.site-nav.is-scrolled .nav-toggle,
+.site-nav.is-solid .nav-toggle,
+.nav-solid .nav-toggle {
+  color: var(--primary);
+  border-color: var(--line);
+}
+
+/* ---------------------------------------------------------- nav toggle --- */
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: var(--radius-sm);
+  color: var(--white);
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+/* ---------------------------------------------------------- responsive --- */
+@media (max-width: 1024px) {
+  .nav-toggle { display: grid; }
+
+  /* keep the account control (Login / avatar + Logout) reachable on mobile —
+     "Book Consultation" moves into the drawer instead. */
+  .nav-actions .btn-light { display: none; }
+
+  .nav-drawer {
+    position: fixed;
+    inset: var(--navbar-h) 0 0;
+    background: var(--white);
+    padding: 1.6rem clamp(1.1rem, 4vw, 2rem) 2.5rem;
+    transform: translateX(100%);
+    transition: transform var(--transition-slow);
+    overflow-y: auto;
+    display: block !important;
+    visibility: hidden;
+  }
+
+  .nav-drawer.is-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .nav-links li {
+    width: 100%;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 1rem 0;
+    font-size: 0.95rem;
+    color: var(--primary) !important;
+  }
+
+  .nav-links a::after { display: none; }
+
+  .nav-drawer .drawer-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 1.8rem;
+  }
+
+  .nav-drawer .drawer-actions .btn { width: 100%; }
+}
+
+@media (min-width: 1025px) {
+  .nav-drawer { display: contents; }
+  .nav-drawer .nav-links { display: flex; }
+  .drawer-actions { display: none; }
+}

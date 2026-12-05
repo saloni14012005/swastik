@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swastik Architects | Where You Dream, We Build</title>
+  <meta name="description" content="Swastik Architects — architecture, interior design, 3D visualization, project planning and construction management. Explore our work and book a design consultation.">
+  <meta name="theme-color" content="#1C1C1C">
+  <meta property="og:title" content="Swastik Architects | Where You Dream, We Build">
+  <meta property="og:description" content="Transforming your ideas into thoughtfully designed spaces.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/images/default-avatar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/fa/all.min.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/home.css">
+</head>
+<body data-auth="{{authState}}">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ======================================================== navigation -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="container">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>
+          {{companyName}}
+          <span class="brand-sub">Architects</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <div class="nav-drawer" id="nav-drawer">
+        <!-- identical for every visitor — the account controls live in .nav-actions -->
+        <ul class="nav-links">
+          <li><a href="/" aria-current="page">Home</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#services">Services</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/#process">Process</a></li>
+          <li><a href="/#testimonials">Testimonials</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+        <div class="drawer-actions">
+          <a class="btn btn-primary" href="/#contact">Book Consultation</a>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <!-- signed out -->
+        <a class="btn btn-ghost-light" href="/login" data-when="guest">Login</a>
+
+        <!-- signed in: avatar → own dashboard, then logout -->
+        <a class="nav-account" href="{{authHref}}" data-when="user" aria-label="My account" title="My account">
+          <img src="{{authAvatar}}" alt="" width="36" height="36">
+        </a>
+        <button class="btn btn-ghost-light" type="button" data-when="user" data-logout>Logout</button>
+
+        <a class="btn btn-light" href="/#contact">Book Consultation</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- =========================================================== hero -->
+    <header class="hero">
+      <div class="hero-media" role="img" aria-label="Illustration of a modern architectural skyline"></div>
+      <div class="container">
+        <p class="hero-kicker">Architecture · Interiors · Visualization</p>
+        <h1>{{companyName}}</h1>
+        <p class="hero-tagline">{{tagline}}</p>
+        <p class="hero-copy">
+          Transforming your ideas into thoughtfully designed spaces.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#projects">
+            Explore Our Work
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="btn btn-ghost-light" href="#contact">Book a Consultation</a>
+        </div>
+
+        <div class="hero-meta">
+          <div>
+            <strong>Design-led practice</strong>
+            <span>Architecture, interiors and visualization under one roof.</span>
+          </div>
+          <div>
+            <strong>Clear communication</strong>
+            <span>Structured updates at every stage of your project.</span>
+          </div>
+          <div>
+            <strong>Client portal</strong>
+            <span>Track progress, designs and documents in one place.</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========================================================== about -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div data-reveal>
+          <p class="eyebrow">Who we are</p>
+          <h2 id="about-title">About {{companyName}}</h2>
+          <div class="divider" aria-hidden="true"></div>
+          <p class="lead">
+            We are a design practice that balances creativity with functionality — shaping
+            spaces that work beautifully for the people who use them.
+          </p>
+          <p>
+            Every project begins with listening. We work closely with our clients to understand
+            how they live, work and grow, then translate that understanding into drawings,
+            visualizations and details that can be built with confidence. From the first sketch
+            to the final handover, our team coordinates design, planning and execution so the
+            process stays transparent and predictable.
+          </p>
+          <ul class="about-points">
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Creative design grounded in real-world requirements</li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Close client collaboration at every stage</li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Detailed documentation for professional execution</li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Visualization before construction begins</li>
+          </ul>
+        </div>
+
+        <div class="about-media" data-reveal>
+          <img src="/images/about.svg" alt="Architectural floor plan and elevation drawing illustration" width="1200" height="900" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= services -->
+    <section class="section section-alt" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">What we do</p>
+          <h2 id="services-title">Our Services</h2>
+          <div class="divider" aria-hidden="true"></div>
+          <p class="lead">Six focused services that carry an idea from first conversation to finished space.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card" data-reveal>
+            <div class="service-icon" aria-hidden="true"><i class="fa-solid fa-drafting-compass"></i></div>
+            <h3>Architecture Design</h3>
+            <p>Thoughtful architectural solutions designed around the client's vision.</p>
+            <a class="learn-more" href="#contact">Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="service-card" data-reveal>
+            <div class="service-icon" aria-hidden="true"><i class="fa-solid fa-couch"></i></div>
+            <h3>Interior Design</h3>
+            <p>Elegant and functional interiors tailored to lifestyle and requirements.</p>
+            <a class="learn-more" href="#contact">Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="service-card" data-reveal>
+            <div class="service-icon" aria-hidden="true"><i class="fa-solid fa-cube"></i></div>
+            <h3>3D Visualization</h3>
+            <p>Visualize spaces before construction begins.</p>
+            <a class="learn-more" href="#contact">Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="service-card" data-reveal>
+            <div class="service-icon" aria-hidden="true"><i class="fa-solid fa-clipboard-list"></i></div>
+            <h3>Project Planning</h3>
+            <p>Detailed planning for efficient project execution.</p>
+            <a class="learn-more" href="#contact">Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="service-card" data-reveal>
+            <div class="service-icon" aria-hidden="true"><i class="fa-solid fa-helmet-safety"></i></div>
+            <h3>Construction Management</h3>
+            <p>Professional coordination from planning to completion.</p>
+            <a class="learn-more" href="#contact">Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="service-card" data-reveal>
+            <div class="service-icon" aria-hidden="true"><i class="fa-solid fa-hammer"></i></div>
+            <h3>Renovation</h3>
+            <p>Transform existing spaces into modern environments.</p>
+            <a class="learn-more" href="#contact">Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= projects -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Selected work</p>
+          <h2 id="projects-title">Featured Projects</h2>
+          <div class="divider" aria-hidden="true"></div>
+          <p class="lead">A cross-section of residential, commercial, interior and renovation work.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button type="button" class="is-active" data-filter="All" aria-pressed="true">All</button>
+          <button type="button" data-filter="Residential" aria-pressed="false">Residential</button>
+          <button type="button" data-filter="Commercial" aria-pressed="false">Commercial</button>
+          <button type="button" data-filter="Interior" aria-pressed="false">Interior</button>
+          <button type="button" data-filter="Renovation" aria-pressed="false">Renovation</button>
+        </div>
+
+        <div id="projects-grid" class="projects-grid" aria-live="polite">
+          <div class="loading-block" style="grid-column: 1 / -1">
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Loading projects…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== process -->
+    <section class="section process" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">How we work</p>
+          <h2 id="process-title">Design Process</h2>
+          <div class="divider" aria-hidden="true"></div>
+          <p class="lead">A clear, seven-step path from first conversation to handover.</p>
+        </div>
+
+        <ol class="process-track">
+          <li class="process-step" data-reveal>
+            <div class="process-num">01</div>
+            <h3>Consultation</h3>
+            <p>We listen, understand the brief and study the site.</p>
+          </li>
+          <li class="process-step" data-reveal>
+            <div class="process-num">02</div>
+            <h3>Concept</h3>
+            <p>Initial ideas, massing options and direction.</p>
+          </li>
+          <li class="process-step" data-reveal>
+            <div class="process-num">03</div>
+            <h3>Design</h3>
+            <p>Detailed plans, sections and specifications.</p>
+          </li>
+          <li class="process-step" data-reveal>
+            <div class="process-num">04</div>
+            <h3>3D Visualization</h3>
+            <p>See the space before it is built.</p>
+          </li>
+          <li class="process-step" data-reveal>
+            <div class="process-num">05</div>
+            <h3>Approval</h3>
+            <p>Refinement, documentation and sign-off.</p>
+          </li>
+          <li class="process-step" data-reveal>
+            <div class="process-num">06</div>
+            <h3>Construction</h3>
+            <p>Coordination and quality oversight on site.</p>
+          </li>
+          <li class="process-step" data-reveal>
+            <div class="process-num">07</div>
+            <h3>Handover</h3>
+            <p>Final review, documentation and delivery.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =================================================== testimonials -->
+    <section class="section" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">Client stories</p>
+          <h2 id="testimonials-title">What Our Clients Say</h2>
+          <div class="divider" aria-hidden="true"></div>
+          <p class="lead">Ratings and words published by clients after working with us.</p>
+        </div>
+
+        <div id="testimonials-grid" class="testimonials-grid" aria-live="polite">
+          <div class="loading-block" style="grid-column: 1 / -1">
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Loading testimonials…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ why -->
+    <section class="section section-alt" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">Why Swastik Architects</p>
+          <h2 id="why-title">Built Around Your Project</h2>
+          <div class="divider" aria-hidden="true"></div>
+        </div>
+
+        <div class="why-grid">
+          <article class="why-card" data-reveal>
+            <i class="fa-solid fa-handshake" aria-hidden="true"></i>
+            <h3>Client-focused design process</h3>
+            <p>Design decisions are made with you, not presented to you after the fact.</p>
+          </article>
+          <article class="why-card" data-reveal>
+            <i class="fa-solid fa-comments" aria-hidden="true"></i>
+            <h3>Clear project communication</h3>
+            <p>Structured updates and documented decisions keep everyone aligned.</p>
+          </article>
+          <article class="why-card" data-reveal>
+            <i class="fa-solid fa-cube" aria-hidden="true"></i>
+            <h3>Design visualization</h3>
+            <p>3D views help you evaluate materials, light and scale before construction.</p>
+          </article>
+          <article class="why-card" data-reveal>
+            <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+            <h3>Project tracking</h3>
+            <p>Progress, milestones and updates are visible in your client portal.</p>
+          </article>
+          <article class="why-card" data-reveal>
+            <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+            <h3>Centralized project documents</h3>
+            <p>Drawings, quotations and reports live in one secure, organized place.</p>
+          </article>
+          <article class="why-card" data-reveal>
+            <i class="fa-solid fa-life-ring" aria-hidden="true"></i>
+            <h3>Consultation and support</h3>
+            <p>Questions are answered through your portal, with responses kept on record.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= contact -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Get in touch</p>
+          <h2 id="contact-title">Contact Us</h2>
+          <div class="divider" aria-hidden="true"></div>
+          <p class="lead">
+            Every way to reach us is right here — call, email, send an enquiry or visit the
+            studio. We reply within one working day.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="contact-item">
+              <i class="fa-solid fa-phone" aria-hidden="true"></i>
+              <div>
+                <strong>Call us</strong>
+                <span><a class="contact-link" href="tel:{{phone}}">{{phone}}</a></span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              <div>
+                <strong>Email us</strong>
+                <span><a class="contact-link" href="mailto:{{email}}">{{email}}</a></span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <div>
+                <strong>Office Address</strong>
+                <span>{{address}}</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fa-regular fa-clock" aria-hidden="true"></i>
+              <div>
+                <strong>Working Hours</strong>
+                <span>{{workingHours}}</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-comment-dots" aria-hidden="true"></i>
+              <div>
+                <strong>Quick reply</strong>
+                <span>Send the form — we answer every enquiry within one working day.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h3>Send an Enquiry</h3>
+            <form id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="c-name">Name <span class="req" aria-hidden="true">*</span></label>
+                  <input class="form-control" type="text" id="c-name" name="name" autocomplete="name" required maxlength="255">
+                  <span class="field-error" data-error-for="c-name"></span>
+                </div>
+                <div class="form-group">
+                  <label for="c-email">Email <span class="req" aria-hidden="true">*</span></label>
+                  <input class="form-control" type="email" id="c-email" name="email" autocomplete="email" required maxlength="255">
+                  <span class="field-error" data-error-for="c-email"></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="c-phone">Phone</label>
+                  <input class="form-control" type="tel" id="c-phone" name="phone" autocomplete="tel" maxlength="50">
+                  <span class="field-error" data-error-for="c-phone"></span>
+                </div>
+                <div class="form-group">
+                  <label for="c-subject">Subject <span class="req" aria-hidden="true">*</span></label>
+                  <input class="form-control" type="text" id="c-subject" name="subject" required maxlength="255">
+                  <span class="field-error" data-error-for="c-subject"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="c-message">Message <span class="req" aria-hidden="true">*</span></label>
+                <textarea class="form-control" id="c-message" name="message" rows="5" required maxlength="5000"></textarea>
+                <span class="field-error" data-error-for="c-message"></span>
+              </div>
+
+              <button class="btn btn-primary btn-block" type="submit" id="contact-submit">
+                Submit Enquiry
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- the map now lives inside Contact — the standalone Location
+             section was removed so contact holds every way to reach us -->
+        <div class="contact-map" data-reveal>
+          <div class="contact-map-head">
+            <div>
+              <h3>Visit our studio</h3>
+              <p>{{address}} · {{workingHours}}</p>
+            </div>
+            <a class="btn btn-outline"
+               href="https://www.google.com/maps/search/?api=1&amp;query={{address}}"
+               target="_blank" rel="noopener noreferrer">
+              Get Directions <i class="fa-solid fa-location-arrow" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="map-frame">
+            <iframe
+              src="{{mapUrl}}"
+              title="Map showing the location of Swastik Architects"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================== cta -->
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <div>
+          <h2 id="cta-title">{{tagline}}</h2>
+          <p>Share your idea with us and let's plan the first conversation.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/register" data-when="guest">Create an Account</a>
+          <a class="btn btn-outline" href="/#contact">Book a Consultation</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================== footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="brand">{{companyName}}</p>
+          <p class="tagline">{{tagline}}</p>
+          <p style="margin-top: 1rem; color: #9b968d;">
+            Architecture, interiors and visualization — designed with clarity, built with care.
+          </p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram (link to be provided)" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Facebook (link to be provided)" rel="noopener"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="#" aria-label="LinkedIn (link to be provided)" rel="noopener"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/#about">About</a></li>
+            <li><a href="/#services">Services</a></li>
+            <li><a href="/#projects">Projects</a></li>
+            <li><a href="/#testimonials">Testimonials</a></li>
+            <li><a href="/#contact">Contact</a></li>
+            <li data-when="guest"><a href="/login">Login</a></li>
+            <li data-when="user"><button class="link-button" type="button" data-logout>Logout</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>{{phone}}</li>
+            <li>{{email}}</li>
+            <li>{{address}}</li>
+            <li>{{workingHours}}</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> {{companyName}}. All Rights Reserved.</span>
+        <span>{{tagline}}</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/global.js"></script>
+  <script src="/js/public.js"></script>
+</body>
+</html>

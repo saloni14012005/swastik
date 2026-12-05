@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" role="img" aria-label="Elevation drawing">
+
+  
+  <defs>
+    <linearGradient id="bg-el" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2efe8"/>
+      <stop offset="100%" stop-color="#e3ded3"/>
+    </linearGradient>
+    <pattern id="grid-el" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#1c1c1c" stroke-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="850" fill="#f7f5f0"/>
+  <rect width="1200" height="850" fill="url(#grid-el)"/>
+  <g stroke="#1c1c1c" stroke-width="4" fill="none">
+    <path d="M200 660 L200 320 L600 140 L1000 320 L1000 660"/>
+    <line x1="160" y1="660" x2="1040" y2="660"/>
+    <rect x="260" y="400" width="120" height="120"/>
+    <rect x="460" y="400" width="120" height="120"/>
+    <rect x="660" y="400" width="120" height="120"/>
+    <rect x="820" y="400" width="120" height="120"/>
+    <rect x="520" y="540" width="160" height="120"/>
+    <line x1="200" y1="320" x2="1000" y2="320"/>
+  </g>
+  <g stroke="#a88a55" stroke-width="2">
+    <line x1="140" y1="140" x2="140" y2="660"/>
+    <line x1="125" y1="140" x2="155" y2="140"/>
+    <line x1="125" y1="660" x2="155" y2="660"/>
+    <line x1="200" y1="720" x2="1000" y2="720"/>
+    <line x1="200" y1="705" x2="200" y2="735"/>
+    <line x1="1000" y1="705" x2="1000" y2="735"/>
+  </g>
+  <text x="105" y="410" font-family="Helvetica, Arial" font-size="22" fill="#a88a55">8 400</text>
+  <text x="600" y="760" text-anchor="middle" font-family="Helvetica, Arial" font-size="22" fill="#a88a55">24 000</text>
+  <text x="600" y="80" text-anchor="middle" font-family="Helvetica, Arial" font-size="22" fill="#1c1c1c" fill-opacity="0.6">SOUTH ELEVATION</text>
+
+</svg>

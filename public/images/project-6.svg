@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Illustration of a commercial plaza">
+
+  
+  <defs>
+    <linearGradient id="bg-p" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2efe8"/>
+      <stop offset="100%" stop-color="#e3ded3"/>
+    </linearGradient>
+    <pattern id="grid-p" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#1c1c1c" stroke-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="#e9e7e0"/>
+  <rect width="1200" height="800" fill="url(#grid-p)"/>
+  <line x1="0" y1="640" x2="1200" y2="640" stroke="#1c1c1c" stroke-opacity="0.45" stroke-width="3"/>
+  <g fill="#1c1c1c">
+    <rect x="140" y="420" width="260" height="220"/>
+    <rect x="440" y="330" width="300" height="310"/>
+    <rect x="780" y="470" width="280" height="170"/>
+  </g>
+  <g fill="#a88a55" fill-opacity="0.5">
+    <rect x="464" y="356" width="46" height="40"/><rect x="530" y="356" width="46" height="40"/><rect x="596" y="356" width="46" height="40"/><rect x="662" y="356" width="46" height="40"/><rect x="464" y="420" width="46" height="40"/><rect x="530" y="420" width="46" height="40"/><rect x="596" y="420" width="46" height="40"/><rect x="662" y="420" width="46" height="40"/><rect x="464" y="484" width="46" height="40"/><rect x="530" y="484" width="46" height="40"/><rect x="596" y="484" width="46" height="40"/><rect x="662" y="484" width="46" height="40"/><rect x="464" y="548" width="46" height="40"/><rect x="530" y="548" width="46" height="40"/><rect x="596" y="548" width="46" height="40"/><rect x="662" y="548" width="46" height="40"/>
+    <rect x="804" y="494" width="42" height="30"/><rect x="866" y="494" width="42" height="30"/><rect x="928" y="494" width="42" height="30"/><rect x="990" y="494" width="42" height="30"/><rect x="804" y="544" width="42" height="30"/><rect x="866" y="544" width="42" height="30"/><rect x="928" y="544" width="42" height="30"/><rect x="990" y="544" width="42" height="30"/><rect x="804" y="594" width="42" height="30"/><rect x="866" y="594" width="42" height="30"/><rect x="928" y="594" width="42" height="30"/><rect x="990" y="594" width="42" height="30"/>
+  </g>
+  <g stroke="#a88a55" fill="none" stroke-width="4">
+    <path d="M180 470 L420 470 M200 470 L200 640 M400 470 L400 640"/>
+    <path d="M180 470 L300 415 L420 470"/>
+  </g>
+  <g stroke="#1c1c1c" stroke-opacity="0.5" stroke-width="3">
+    <line x1="140" y1="670" x2="1060" y2="670"/>
+    <line x1="200" y1="700" x2="1000" y2="700"/>
+  </g>
+  <text x="600" y="130" text-anchor="middle" font-family="Helvetica, Arial" font-size="20" fill="#1c1c1c" fill-opacity="0.55">COMMERCIAL · 06</text>
+
+</svg>

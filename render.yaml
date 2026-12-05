@@ -1,0 +1,58 @@
+# Render blueprint — deploy Swastik Architects from the Render Dashboard.
+#
+# Setup:
+#   1. Push this repository to GitHub.
+#   2. Render Dashboard → New → Blueprint → select the repo.
+#   3. Set the secrets marked `sync: false` when prompted:
+#        DATABASE_URL  — Supabase Session-pooler URI (Dashboard → Connect)
+#        APP_URL       — the URL Render gives you (https://<name>.onrender.com)
+#        SMTP_*        — optional; outgoing email stays disabled without them
+#      (JWT_SECRET is generated automatically by Render.)
+#   4. After the first deploy, run the database migration + admin seed once:
+#        Render Dashboard → the service → Shell →
+#          npm run db:migrate
+#          npm run db:seed          ← creates the admin account (no demo data
+#                                     in production; set SEED_DEMO=true to override)
+#
+# Notes:
+#   - The free plan's filesystem is ephemeral: files in uploads/ survive until
+#     the next deploy/restart. For permanent uploads attach a Render Disk
+#     (see the commented `disk` block below) and set the UPLOAD_DIR env var
+#     to /var/data/uploads.
+#   - Supabase's Session-pooler URI (port 5432) is required: the direct
+#     connection is IPv6-only and the transaction pooler (6543) does not
+#     play well with node-postgres' prepared statements.
+
+services:
+  - type: web
+    name: swastik-architects
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: APP_URL
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+    # Persistent uploads (requires a paid instance — remove `plan: free` above,
+    # uncomment the block, and add UPLOAD_DIR=/var/data/uploads to envVars):
+    # disk:
+    #   name: swastik-uploads
+    #   mountPath: /var/data
+    #   sizeGB: 1
